@@ -1,0 +1,111 @@
+{
+  "name": "memocode-python",
+  "displayName": "MemoCode Python Snippets",
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "description": "Snippets Python extraits de MemoCode — pandas, pyspark, viz, etc.",
+  "version": "0.0.2",
+  "publisher": "VictorBousseau2",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onView:memocodeSnippets",
+    "onCommand:memocode.search",
+    "onCommand:memocode.insertSnippet",
+    "onCommand:memocode.previewSnippet"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "python",
+        "path": "./src/snippets/python.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "memocode.search",
+        "title": "MemoCode: Rechercher un snippet",
+        "icon": "$(search)"
+      },
+      {
+        "command": "memocode.clearSearch",
+        "title": "MemoCode: Effacer la recherche",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "memocode.previewSnippet",
+        "title": "MemoCode: Aperçu du snippet"
+      },
+      {
+        "command": "memocode.insertSnippet",
+        "title": "MemoCode: Insérer le snippet",
+        "icon": "$(arrow-down)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "memocode-sidebar",
+          "title": "MemoCode",
+          "icon": "resources/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "memocode-sidebar": [
+        {
+          "id": "memocodeSnippets",
+          "name": "Python Snippets",
+          "type": "tree"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "memocodeSnippets",
+        "contents": "Aucun snippet trouvé.\n[Effacer la recherche](command:memocode.clearSearch)\n[Nouvelle recherche](command:memocode.search)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "memocode.search",
+          "when": "view == memocodeSnippets",
+          "group": "navigation@1"
+        },
+        {
+          "command": "memocode.clearSearch",
+          "when": "view == memocodeSnippets",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "memocode.insertSnippet",
+          "when": "view == memocodeSnippets && viewItem == snippet",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "extract": "node scripts/extract-snippets.mjs"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
